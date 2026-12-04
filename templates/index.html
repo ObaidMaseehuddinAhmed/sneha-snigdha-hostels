@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sneha Snigdha Hostels | Boys & Girls Separate Buildings – Moosarambagh, Hyderabad</title>
+  <style>
+    :root {
+      /* Default: Boys Building Theme (Royal Navy & Steel Blue) */
+      --primary: #1e3a8a;
+      --primary-dark: #172554;
+      --primary-light: #dbeafe;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --bg-body: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --hero-gradient: linear-gradient(135deg, #172554 0%, #1e3a8a 55%, #0284c7 100%);
+      --badge-bg: #dbeafe;
+      --badge-text: #1e40af;
+    }
+
+    body.girls-theme {
+      /* Girls Building Theme (Rich Plum & Berry Rose) */
+      --primary: #9d174d;
+      --primary-dark: #500724;
+      --primary-light: #fce7f3;
+      --accent: #db2777;
+      --accent-soft: #fdf2f8;
+      --bg-body: #fff9fb;
+      --bg-card: #ffffff;
+      --text-main: #1f1218;
+      --text-muted: #5c434e;
+      --border: #f3d0e0;
+      --hero-gradient: linear-gradient(135deg, #500724 0%, #9d174d 55%, #db2777 100%);
+      --badge-bg: #fce7f3;
+      --badge-text: #9d174d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Top Alert Banner */
+    .top-banner {
+      background: #b91c1c;
+      color: #ffffff;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    /* Navbar */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand h1 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.3px;
+    }
+
+    .brand span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Wing Switcher Pill */
+    .wing-switcher {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .wing-btn {
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      background: transparent;
+      color: #334155;
+    }
+
+    .wing-btn.active-boys {
+      background: #1e3a8a;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(30, 58, 138, 0.35);
+    }
+
+    .wing-btn.active-girls {
+      background: #9d174d;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(157, 23, 77, 0.35);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: var(--hero-gradient);
+      color: #ffffff;
+      padding: 60px 20px;
+      transition: background 0.4s ease;
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h2 {
+      font-size: 2.35rem;
+      line-height: 1.2;
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      opacity: 0.94;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: var(--primary-dark);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+    }
+
+    .btn-outline-white {
+      background: rgba(255,255,255,0.12);
+      color: #ffffff;
+      border: 1.5px solid rgba(255,255,255,0.7);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .hero-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.25);
+      padding-bottom: 8px;
+    }
+
+    .hero-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+
+    .hero-list li {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed rgba(255,255,255,0.2);
+      padding-bottom: 6px;
+    }
+
+    /* Section Layout */
+    section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 54px 20px;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 36px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-size: 1.95rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Wing Banner Info */
+    .wing-info-box {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--primary);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .wing-info-box strong {
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+    }
+
+    /* Pricing Grid */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .price-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      position: relative;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .price-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .price-card.popular {
+      border: 2px solid var(--primary);
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -12px;
+      right: 18px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .price-card h3 {
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .price-amount {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 10px 0;
+    }
+
+    .price-amount span {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .price-features {
+      list-style: none;
+      margin: 16px 0 20px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .price-features li::before {
+      content: "✓ ";
+      color: #16a34a;
+      font-weight: 800;
+    }
+
+    /* Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-img-wrap {
+      width: 100%;
+      height: 220px;
+      background: var(--primary-light);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-fallback {
+      width: 100%;
+      height: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      background: var(--accent-soft);
+      color: var(--primary-dark);
+    }
+
+    .gallery-caption {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-grow: 1;
+    }
+
+    .gallery-caption h4 {
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+    }
+
+    .gallery-caption p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Menu Table */
+    .meal-timings-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .timing-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .timing-pill h4 {
+      color: var(--primary-dark);
+      font-size: 0.98rem;
+    }
+
+    .timing-pill p {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    th {
+      background: var(--primary);
+      color: #ffffff;
+      text-align: left;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+    }
+
+    td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    tr:nth-child(even) {
+      background: var(--accent-soft);
+    }
+
+    .nonveg-badge {
+      display: inline-block;
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: 6px;
+    }
+
+    .menu-note {
+      margin-top: 14px;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    /* Facilities Grid */
+    .facilities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .facility-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .facility-card h4 {
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      font-size: 1.02rem;
+    }
+
+    .facility-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Rules Grid */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .rule-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .rule-box h3 {
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      font-size: 1.15rem;
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 8px;
+    }
+
+    .rule-box ul {
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    /* Location & Booking Split */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    @media (max-width: 860px) {
+      .booking-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .map-card, .form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 290px;
+      border: 0;
+      border-radius: 12px;
+      margin: 14px 0;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 5px;
+      color: var(--primary-dark);
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.95rem;
+      background: #ffffff;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .error-text {
+      color: #dc2626;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 4px;
+      display: none;
+    }
+
+    /* Hidden Post-Booking Month-End Rent Payment Section */
+    #rentPaymentPortal {
+      display: none;
+      max-width: 1180px;
+      margin: 0 auto 50px;
+      padding: 0 20px;
+    }
+
+    .payment-portal-box {
+      background: var(--bg-card);
+      border: 2.5px solid #16a34a;
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(22, 163, 74, 0.12);
+    }
+
+    .payment-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+    }
+
+    .payment-options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .pay-method-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      background: var(--bg-body);
+    }
+
+    .pay-method-card h4 {
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      font-size: 1.08rem;
+    }
+
+    .qr-img {
+      width: 170px;
+      height: 170px;
+      margin: 10px auto;
+      border: 4px solid #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary-dark);
+      color: #ffffff;
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #93c5fd;
+      text-decoration: underline;
+    }
+
+    /* Floating WhatsApp */
+    .floating-wa {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #16a34a;
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(22, 163, 74, 0.4);
+      z-index: 999;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Gate Rule Banner -->
+  <div class="top-banner">
+    ⏰ GATE WILL BE CLOSED 10:00 PM SHARPLY &nbsp;|&nbsp; 📝 Registration Fee: ₹500/- (Non-Refundable) &nbsp;|&nbsp; ✅ ₹0 Security Deposit
+  </div>
+
+  <!-- Header & Wing Switcher -->
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <h1 id="brandTitle">SNEHA SNIGDHA HOSTELS</h1>
+        <span id="brandSubtitle">Moosarambagh, Hyderabad • Separate Buildings for Boys & Girls</span>
+      </div>
+
+      <div class="wing-switcher" role="group" aria-label="Select Hostel Wing">
+        <button type="button" id="btnBoys" class="wing-btn active-boys" onclick="switchWing('boys')">
+          👨 Boys Hostel
+        </button>
+        <button type="button" id="btnGirls" class="wing-btn" onclick="switchWing('girls')">
+          👩 Girls Hostel
+        </button>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#rooms">Rooms & Rent</a>
+        <a href="#gallery">Photos</a>
+        <a href="#menu">Food Menu</a>
+        <a href="#rules">Rules</a>
+        <a href="#booking">Location & Book</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge" id="heroBadge">🏢 Boys Separate Building • Moosarambagh, Hyderabad</div>
+        <h2 id="heroHeading">Comfortable & Affordable Boys Hostel in Moosarambagh</h2>
+        <p id="heroDesc">
+          Dedicated separate building for Boys with homely 3-time meals, high-speed Wi-Fi, morning hot water, washing machine access, and zero refundable security deposit.
+        </p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn btn-white">📅 Book Bed / Visit Now</a>
+          <a id="heroCallBtn" href="tel:+919513034219" class="btn btn-outline-white">📞 Call: 95130 34219</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3 id="heroCardTitle">⚡ Boys Building Quick Highlights</h3>
+        <ul class="hero-list">
+          <li><span>Monthly Rent Starts</span><strong>₹5,000 / month</strong></li>
+          <li><span>Registration Fee</span><strong>₹500 (Non-Refundable)</strong></li>
+          <li><span>Security Deposit</span><strong>₹0 (No Deposit)</strong></li>
+          <li><span>Hot Water Timing</span><strong>6:00 AM – 9:00 AM</strong></li>
+          <li><span>Gate Closing Time</span><strong>10:00 PM Sharply</strong></li>
+          <li><span>Rates Effective From</span><strong>01-11-2026</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rooms & Rent Section -->
+  <section id="rooms">
+    <div class="section-header">
+      <span class="section-tag" id="roomsTag">Boys Separate Building Tariff</span>
+      <h2>Room Sharing & Monthly Rent</h2>
+      <p>Same affordable rates for both Boys Separate Building and Girls Separate Building in Moosarambagh (Effective 01-11-2026).</p>
+    </div>
+
+    <div class="wing-info-box">
+      <div>
+        <strong id="wingStatusTitle">Currently Viewing: Boys Separate Building (Moosarambagh)</strong>
+        <p id="wingStatusSub" style="font-size:0.9rem; color:var(--text-muted); margin-top:2px;">
+          Need Girls Hostel? Click "👩 Girls Building" at the top to switch theme, photos, and wing details.
+        </p>
+      </div>
+      <button type="button" class="btn btn-primary" id="quickToggleBtn" onclick="toggleWing()">
+        Switch to Girls Building →
+      </button>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h3>5 Sharing Room</h3>
+        <div class="price-amount">₹5,000 <span>/ month</span></div>
+        <ul class="price-features">
+          <li>3-Time Homely Meals Included</li>
+          <li>Individual Bed, Mattress & Locker</li>
+          <li>High-Speed Wi-Fi & Daily Cleaning</li>
+          <li>₹0 Refundable Security Deposit</li>
+        </ul>
+        <button type="button" class="btn btn-primary" style="width:100%" onclick="selectRoomForBooking('5 Sharing (₹5,000/mo)')">Select 5 Sharing</button>
+      </div>
+
+      <div class="price-card popular">
+        <span class="popular-tag">Most Popular</span>
+        <h3>4 Sharing Room</h3>
+        <div class="price-amount">₹5,500 <span>/ month</span></div>
+        <ul class="price-features">
+          <li>3-Time Homely Meals Included</li>
+          <li>Spacious Ventilation & Storage</li>
+          <li>Morning Hot Water (6 AM – 9 AM)</li>
+          <li>₹0 Refundable Security Deposit</li>
+        </ul>
+        <button type="button" class="btn btn-primary" style="width:100%" onclick="selectRoomForBooking('4 Sharing (₹5,500/mo)')">Select 4 Sharing</button>
+      </div>
+
+      <div class="price-card">
+        <h3>3 Sharing Room</h3>
+        <div class="price-amount">₹6,500 <span>/ month</span></div>
+        <ul class="price-features">
+          <li>3-Time Homely Meals Included</li>
+          <li>Extra Study & Living Space</li>
+          <li>Washing Machine & RO Water</li>
+          <li>₹0 Refundable Security Deposit</li>
+        </ul>
+        <button type="button" class="btn btn-primary" style="width:100%" onclick="selectRoomForBooking('3 Sharing (₹6,500/mo)')">Select 3 Sharing</button>
+      </div>
+
+      <div class="price-card">
+        <h3>2 Sharing Room</h3>
+        <div class="price-amount">₹7,000 <span>/ month</span></div>
+        <ul class="price-features">
+          <li>3-Time Homely Meals Included</li>
+          <li>Maximum Privacy & Comfort</li>
+          <li>Ideal for Students & Professionals</li>
+          <li>₹0 Refundable Security Deposit</li>
+        </ul>
+        <button type="button" class="btn btn-primary" style="width:100%" onclick="selectRoomForBooking('2 Sharing (₹7,000/mo)')">Select 2 Sharing</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Gallery Section (Dynamic Boys / Girls Photos from Justdial) -->
+  <section id="gallery">
+    <div class="section-header">
+      <span class="section-tag" id="galleryTag">Boys Hostel Photo Gallery</span>
+      <h2 id="galleryHeading">Sneha Snigdha Boys Hostel Photos</h2>
+      <p id="gallerySub">Real building & room photos from our Justdial listing. Switch wing above to view Girls Hostel photos.</p>
+    </div>
+
+    <div class="gallery-grid" id="galleryContainer">
+      <!-- Populated dynamically by JS -->
+    </div>
+
+    <div style="text-align:center; margin-top:22px;">
+      <a id="justdialAllPhotosBtn" href="https://www.justdial.com/Hyderabad/Sneha-Snigdha-Delux-Boys-Hostel-Behind-Konark-Theatre-Madhurapuri-Colony-Dilsukh-Nagar/040PXX40-XX40-190717124359-C1D6_BZDET/photos" target="_blank" rel="noopener" class="btn btn-primary">
+        📸 View All 6 Boys Hostel Photos on Justdial ↗
+      </a>
+    </div>
+  </section>
+
+  <!-- Weekly Food Menu Section -->
+  <section id="menu">
+    <div class="section-header">
+      <span class="section-tag">Homely Mess & Tiffin</span>
+      <h2>Weekly Food Menu & Meal Timings</h2>
+      <p>Freshly prepared South Indian & North Indian meals served daily at fixed timings.</p>
+    </div>
+
+    <div class="meal-timings-bar">
+      <div class="timing-pill">
+        <h4>🌅 Morning Tiffin (Limited)</h4>
+        <p>7:30 AM to 9:15 AM</p>
+      </div>
+      <div class="timing-pill">
+        <h4>☀️ Afternoon Lunch</h4>
+        <p>12:30 PM to 2:00 PM</p>
+      </div>
+      <div class="timing-pill">
+        <h4>🌙 Night Dinner</h4>
+        <p>8:00 PM to 9:00 PM</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>Morning Tiffin (7:30 – 9:15 AM)</th>
+            <th>Afternoon Lunch (12:30 – 2:00 PM)</th>
+            <th>Night Dinner (8:00 – 9:00 PM)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Monday</strong></td>
+            <td>Puri (5)</td>
+            <td>Rice, Dal, Curry, Butter Milk, Rasam</td>
+            <td>Rice, Sambar, Curry, Butter Milk</td>
+          </tr>
+          <tr>
+            <td><strong>Tuesday</strong></td>
+            <td>Idly (5)</td>
+            <td>Rice, Dal, Curry, Butter Milk, Rasam</td>
+            <td>Rice, Sambar, Curry, Butter Milk</td>
+          </tr>
+          <tr>
+            <td><strong>Wednesday</strong></td>
+            <td>Uttappam (3)</td>
+            <td>Rice, Dal, Curry, Butter Milk, Rasam</td>
+            <td>White Rice or Bhagara Rice, Chicken, Rasam & Butter Milk <span class="nonveg-badge">Non-Veg</span></td>
+          </tr>
+          <tr>
+            <td><strong>Thursday</strong></td>
+            <td>Bonda (6)</td>
+            <td>Rice, Dal, Curry, Butter Milk, Rasam</td>
+            <td>Rice, Sambar, Curry, Butter Milk</td>
+          </tr>
+          <tr>
+            <td><strong>Friday</strong></td>
+            <td>Lemon Rice</td>
+            <td>White Rice, Boiled Egg, Rasam <span class="nonveg-badge">Egg</span></td>
+            <td>Rice, Sambar, Curry, Butter Milk</td>
+          </tr>
+          <tr>
+            <td><strong>Saturday</strong></td>
+            <td>Uttappam (3)</td>
+            <td>Rice, Dal, Curry, Butter Milk, Rasam</td>
+            <td>Rice, Sambar, Curry, Butter Milk</td>
+          </tr>
+          <tr>
+            <td><strong>Sunday</strong></td>
+            <td>Upma</td>
+            <td>Chicken, Rasam & Butter Milk, Bhagara Rice <span class="nonveg-badge">Non-Veg</span></td>
+            <td>White Rice, Chutney, Sambar & Butter Milk</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="menu-note">
+      ⚠️ Note: In Non-Veg Days (Wednesday Night & Sunday Afternoon), Chapati is Not Available.
+    </div>
+  </section>
+
+  <!-- Facilities Section -->
+  <section id="facilities">
+    <div class="section-header">
+      <span class="section-tag">Amenities</span>
+      <h2>Hostel Facilities</h2>
+      <p>Essential everyday comforts for students and working professionals.</p>
+    </div>
+
+    <div class="facilities-grid">
+      <div class="facility-card">
+        <h4>🚿 Hot Water (Morning)</h4>
+        <p>Hot water available every morning strictly from <strong>6:00 AM to 9:00 AM</strong>.</p>
+      </div>
+      <div class="facility-card">
+        <h4>📶 High-Speed Wi-Fi</h4>
+        <p>Reliable broadband internet across all floors for online classes & office work.</p>
+      </div>
+      <div class="facility-card">
+        <h4>🧺 Washing Machine</h4>
+        <p>Automatic washing machine facility available with dedicated usage guidelines.</p>
+      </div>
+      <div class="facility-card">
+        <h4>💧 RO Drinking Water</h4>
+        <p>24/7 purified mineral drinking water available on every floor.</p>
+      </div>
+      <div class="facility-card">
+        <h4>🧹 Daily Housekeeping</h4>
+        <p>Regular cleaning of rooms, corridors, and washrooms for hygiene.</p>
+      </div>
+      <div class="facility-card">
+        <h4>📹 CCTV & Warden</h4>
+        <p>24/7 CCTV surveillance and dedicated building wardens for Boys & Girls.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rules & Washing Machine Conditions -->
+  <section id="rules">
+    <div class="section-header">
+      <span class="section-tag">Discipline & Guidelines</span>
+      <h2>Hostel Rules & Washing Machine Conditions</h2>
+      <p>Please read all hostel policies before admission.</p>
+    </div>
+
+    <div class="rules-grid">
+      <div class="rule-box">
+        <h3>📋 Hostel Conduct & Admission Rules</h3>
+        <ul>
+          <li><strong>Registration Fee:</strong> ₹500/- (Non-Refundable). <strong>No Refundable Security Deposit</strong> is collected.</li>
+          <li><strong>Gate Closing Time:</strong> Main gate closes at <strong>10:00 PM Sharply</strong> every night.</li>
+          <li><strong>Respect Management:</strong> Residents must behave respectfully with hostel workers and management at all times.</li>
+          <li><strong>Outside Responsibility:</strong> Management is not responsible for personal activities or incidents occurring outside hostel premises.</li>
+          <li><strong>Right to Vacate:</strong> Management reserves the right to ask any resident to vacate if their conduct is unsatisfactory.</li>
+          <li><strong>Note to Students:</strong> Your parents work hard to support your education—focus on your studies and build a bright future.</li>
+        </ul>
+      </div>
+
+      <div class="rule-box">
+        <h3>🧺 Washing Machine Usage Conditions</h3>
+        <ul>
+          <li><strong>Two-Button Operation:</strong> Use only <strong>1. POWER ON</strong> and <strong>2. START BUTTON</strong> (28-minute standard cycle).</li>
+          <li><strong>Do Not Open Door:</strong> Never open the washing machine lid/door while the machine is running.</li>
+          <li><strong>Minimum Load:</strong> Put a <strong>minimum of 9 pairs of clothes</strong> per wash; do not run for fewer clothes.</li>
+          <li><strong>Detergent Type:</strong> Use only <strong>Top-Load Surf / Liquid Detergent</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location & Booking Section -->
+  <section id="booking">
+    <div class="section-header">
+      <span class="section-tag">Visit & Admission</span>
+      <h2>Location & Bed Booking</h2>
+      <p>Both Boys Separate Building and Girls Separate Building are located in Moosarambagh, Hyderabad.</p>
+    </div>
+
+    <div class="booking-grid">
+      <!-- Map Card (Laptop-compatible Embed + Exact Pin Button) -->
+      <div class="map-card">
+        <h3 style="color:var(--primary-dark);">📍 Moosarambagh, Hyderabad</h3>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">
+          Close to Moosarambagh Metro Station, Dilsukhnagar coaching hubs, and bus stops.
+        </p>
+
+        <iframe
+          class="map-frame"
+          title="Sneha Snigdha Hostels Moosarambagh Map"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Moosarambagh%2C%20Hyderabad&t=&z=15&ie=UTF8&iwloc=&output=embed">
+        </iframe>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <a id="exactPinBtn" href="https://maps.app.goo.gl/XhadakcgWVYa3bkW7" target="_blank" rel="noopener" class="btn btn-primary" style="flex:1;">
+            🗺️ Open Exact Google Maps Pin ↗
+          </a>
+          <a id="mapCallBtn" href="tel:+919513034219" class="btn btn-whatsapp" style="flex:1;">
+            📞 Call: 95130 34219
+          </a>
+        </div>
+      </div>
+
+      <!-- Strict Full-Validation Booking Form -->
+      <div class="form-card">
+        <h3 style="color:var(--primary-dark);">📝 Book Your Bed / Schedule Visit</h3>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">
+          Fill all fields below to confirm inquiry on WhatsApp & unlock the <strong>Month-End Rent Payment Portal</strong>.
+        </p>
+
+        <form id="bookingForm" novalidate>
+          <div class="form-group">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" placeholder="Enter your full name" required />
+            <div class="error-text" id="errName">Please enter your full name (at least 3 characters).</div>
+          </div>
+
+          <div class="form-group">
+            <label for="phoneInput">Phone / WhatsApp Number (10 Digits Only) *</label>
+            <input type="tel" id="phoneInput" maxlength="10" inputmode="numeric" placeholder="Enter 10-digit mobile number" required />
+            <div class="error-text" id="errPhone">Please enter a valid 10-digit mobile number.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="wingSelect">Select Building Wing *</label>
+            <select id="wingSelect" required>
+              <option value="">-- Choose Boys or Girls Building --</option>
+              <option value="Boys Separate Building">Boys Separate Building (Moosarambagh)</option>
+              <option value="Girls Separate Building">Girls Separate Building (Moosarambagh)</option>
+            </select>
+            <div class="error-text" id="errWing">Please select Boys or Girls building.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="roomSelect">Room Sharing Preference *</label>
+            <select id="roomSelect" required>
+              <option value="">-- Choose Sharing Option --</option>
+              <option value="5 Sharing (₹5,000/mo)" data-rent="5000">5 Sharing — ₹5,000 / month</option>
+              <option value="4 Sharing (₹5,500/mo)" data-rent="5500">4 Sharing — ₹5,500 / month</option>
+              <option value="3 Sharing (₹6,500/mo)" data-rent="6500">3 Sharing — ₹6,500 / month</option>
+              <option value="2 Sharing (₹7,000/mo)" data-rent="7000">2 Sharing — ₹7,000 / month</option>
+            </select>
+            <div class="error-text" id="errRoom">Please select a room sharing option.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="joinDate">Expected Joining Date *</label>
+            <input type="date" id="joinDate" required />
+            <div class="error-text" id="errDate">Please select your joining date.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="residentCategory">You Are A *</label>
+            <select id="residentCategory" required>
+              <option value="">-- Select Category --</option>
+              <option value="College Student">College Student</option>
+              <option value="Coaching / Competitive Exam Aspirant">Coaching / Exam Aspirant</option>
+              <option value="Working Professional">Working Professional</option>
+            </select>
+            <div class="error-text" id="errCategory">Please select your category.</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%; font-size:1rem;">
+            ✅ Confirm Booking & Unlock Rent Payment
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- POST-BOOKING MONTH-END RENT PAYMENT PORTAL (Hidden until booking form is submitted) -->
+  <div id="rentPaymentPortal">
+    <div class="payment-portal-box">
+      <div class="payment-header">
+        <div>
+          <span class="section-tag" style="background:#dcfce7; color:#166534;">✅ Booking Confirmed • Resident Portal Unlocked</span>
+          <h2 style="color:var(--primary-dark); margin-top:6px;">Month-End Hostel Rent Payment</h2>
+          <p id="residentSummaryText" style="color:var(--text-muted); font-size:0.95rem;"></p>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:0.85rem; color:var(--text-muted); font-weight:700;">MONTHLY RENT DUE AT MONTH-END</div>
+          <div id="dueRentAmount" style="font-size:2rem; font-weight:800; color:#16a34a;">₹5,000</div>
+        </div>
+      </div>
+
+      <div class="payment-options-grid">
+        <!-- Option 1: Live UPI QR Code -->
+        <div class="pay-method-card">
+          <h4>1️⃣ Scan UPI QR Code</h4>
+          <p style="font-size:0.85rem; color:var(--text-muted);">Scan with GPay, PhonePe, Paytm, or BHIM</p>
+          <img id="upiQrImage" class="qr-img" alt="Hostel UPI QR Code" src="" />
+          <p style="font-size:0.82rem; font-weight:700; color:var(--primary-dark);">UPI ID: 9513034219@ybl</p>
+        </div>
+
+        <!-- Option 2: Pay to Phone Number -->
+        <div class="pay-method-card">
+          <h4>2️⃣ PhonePe / GPay Number</h4>
+          <p style="font-size:0.85rem; color:var(--text-muted);">Transfer directly to Hostel Management Number:</p>
+          <div style="font-size:1.45rem; font-weight:800; color:var(--primary); margin:18px 0;">
+            +91 95130 34219
+          </div>
+          <div style="display:grid; gap:10px;">
+            <button type="button" class="btn btn-primary" onclick="copyHostelNumber()">📋 Copy Number</button>
+            <a id="upiDeepLink" href="#" class="btn btn-whatsapp">📲 Open UPI App to Pay</a>
+          </div>
+        </div>
+
+        <!-- Option 3: Cash Payment at Office -->
+        <div class="pay-method-card">
+          <h4>3️⃣ Cash Payment to Warden</h4>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin:12px 0;">
+            Pay monthly rent in cash directly at the <strong>Moosarambagh Hostel Office</strong> at month-end and collect your signed receipt.
+          </p>
+          <button type="button" class="btn btn-whatsapp" style="width:100%; margin-top:16px;" onclick="sendPaymentReceiptWhatsApp()">
+            🧾 Send Rent Payment Confirmation on WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>SNEHA SNIGDHA HOSTELS</strong> — Separate Buildings for Boys & Girls • Moosarambagh, Hyderabad</p>
+    <p style="margin-top:6px;">
+      Phone / WhatsApp: <a id="footerPhone" href="tel:+919513034219">+91 95130 34219</a> &nbsp;|&nbsp;
+      <a id="footerMap" href="https://maps.app.goo.gl/XhadakcgWVYa3bkW7" target="_blank" rel="noopener">Google Maps Location</a>
+    </p>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a id="floatingWaBtn" class="floating-wa" href="https://wa.me/919513034219?text=Hi%20Sneha%20Snigdha%20Hostels,%20I%20want%20to%20enquire%20about%20hostel%20availability." target="_blank" rel="noopener">
+    💬 WhatsApp: 95130 34219
+  </a>
+
+  <script>
+    const HOSTEL_CONFIG = {
+      name: "SNEHA SNIGDHA HOSTELS",
+      area: "Moosarambagh, Hyderabad",
+      phoneDisplay: "95130 34219",
+      phoneRaw: "9513034219",
+      whatsappNumber: "919513034219",
+      upiId: "9513034219@ybl",
+      mapLink: "https://maps.app.goo.gl/XhadakcgWVYa3bkW7",
+      boysPhotosUrl: "https://www.justdial.com/Hyderabad/Sneha-Snigdha-Delux-Boys-Hostel-Behind-Konark-Theatre-Madhurapuri-Colony-Dilsukh-Nagar/040PXX40-XX40-190717124359-C1D6_BZDET/photos",
+      girlsPhotosUrl: "https://www.justdial.com/Hyderabad/Snigdha-Luxury-Girls-Hostel-Near-Ohm-Institute-Beside-Church-Road-Dilsukh-Nagar/040PXX40-XX40-210530171751-C9J3_BZDET/photos?newAddress=Near%2520Ohm%2520Institute%252C%2520Beside%2520Church%2520Road%2520Dilsukh%2520Nagar&galtype=All&cname=Snigdha+Luxury+Girls+Hostel&paid=0&ds=0&datacity=&catalogueType=",
+      boysGallery: [
+        {
+          title: "Sneha Snigdha Deluxe Boys Hostel — Front View",
+          desc: "Dedicated Boys building with bike parking & 24/7 CCTV entry.",
+          img: "https://content3.jdmagicbox.com/v2/comp/hyderabad/d6/040pxx40.xx40.190717124359.c1d6/catalogue/sneha-snigdha-delux-boys-hostel-hyderabad-0gozfs6cc5.jpg"
+        },
+        {
+          title: "Boys Wing Exterior & Entrance",
+          desc: "Located in Moosarambagh / Dilsukhnagar hub with easy metro access.",
+          img: "https://content.jdmagicbox.com/v2/comp/hyderabad/d6/040pxx40.xx40.190717124359.c1d6/catalogue/sneha-snigdha-delux-boys-hostel-hyderabad-0lu4jbhyci-250.jpg"
+        }
+      ],
+      girlsGallery: [
+        {
+          title: "Snigdha Luxury Girls Hostel — Room Interior",
+          desc: "Clean, well-ventilated rooms with individual beds & storage in Girls Separate Building.",
+          img: "https://content.jdmagicbox.com/v2/comp/hyderabad/j3/040pxx40.xx40.210530171751.c9j3/catalogue/snigdha-luxury-girls-hostel-dilsukhnagar-hyderabad-hostels-2pyst3m743-250.jpg"
+        },
+        {
+          title: "Girls Separate Building — Exterior & Security",
+          desc: "Safe women-only building with strict 10:00 PM gate security & warden supervision.",
+          img: "https://content3.jdmagicbox.com/v2/comp/hyderabad/j3/040pxx40.xx40.210530171751.c9j3/catalogue/snigdha-luxury-girls-hostel-dilsukh-nagar-hyderabad-hostels-yfh506okym.jpg"
+        }
+      ]
+    };
+
+    let currentWing = "boys";
+    let confirmedBookingData = null;
+
+    function renderGallery(wing) {
+      const container = document.getElementById("galleryContainer");
+      const items = wing === "boys" ? HOSTEL_CONFIG.boysGallery : HOSTEL_CONFIG.girlsGallery;
+      const jdUrl = wing === "boys" ? HOSTEL_CONFIG.boysPhotosUrl : HOSTEL_CONFIG.girlsPhotosUrl;
+
+      container.innerHTML = items.map(item => `
+        <div class="gallery-card">
+          <div class="gallery-img-wrap">
+            <img src="${item.img}" alt="${item.title}"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="gallery-fallback">
+              <strong>📸 ${item.title}</strong>
+              <p style="font-size:0.85rem; margin:8px 0;">Preview protected by external server.</p>
+              <a href="${jdUrl}" target="_blank" rel="noopener" class="btn btn-primary" style="padding:8px 14px; font-size:0.82rem;">Open Photo on Justdial ↗</a>
+            </div>
+          </div>
+          <div class="gallery-caption">
+            <h4>${item.title}</h4>
+            <p>${item.desc}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function switchWing(wing) {
+      currentWing = wing;
+      const body = document.body;
+      const btnBoys = document.getElementById("btnBoys");
+      const btnGirls = document.getElementById("btnGirls");
+
+      if (wing === "girls") {
+        body.classList.add("girls-theme");
+        btnBoys.className = "wing-btn";
+        btnGirls.className = "wing-btn active-girls";
+
+        document.getElementById("heroBadge").textContent = "🏢 Girls Separate Building • Moosarambagh, Hyderabad";
+        document.getElementById("heroHeading").textContent = "Safe & Homely Girls Hostel in Moosarambagh";
+        document.getElementById("heroDesc").textContent =
+          "Dedicated separate building for Girls with 24/7 security, 3-time homely meals, high-speed Wi-Fi, morning hot water, and zero refundable security deposit.";
+        document.getElementById("heroCardTitle").textContent = "⚡ Girls Building Quick Highlights";
+        document.getElementById("roomsTag").textContent = "Girls Separate Building Tariff";
+        document.getElementById("wingStatusTitle").textContent = "Currently Viewing: Girls Separate Building (Moosarambagh)";
+        document.getElementById("wingStatusSub").textContent = "Need Boys Hostel? Click '👨 Boys Building' at the top to switch.";
+        document.getElementById("quickToggleBtn").textContent = "Switch to Boys Building →";
+        document.getElementById("galleryTag").textContent = "Girls Hostel Photo Gallery";
+        document.getElementById("galleryHeading").textContent = "Snigdha Luxury Girls Hostel Photos";
+        document.getElementById("justdialAllPhotosBtn").href = HOSTEL_CONFIG.girlsPhotosUrl;
+        document.getElementById("justdialAllPhotosBtn").textContent = "📸 View All 66 Girls Hostel Photos on Justdial ↗";
+        document.getElementById("wingSelect").value = "Girls Separate Building";
+      } else {
+        body.classList.remove("girls-theme");
+        btnBoys.className = "wing-btn active-boys";
+        btnGirls.className = "wing-btn";
+
+        document.getElementById("heroBadge").textContent = "🏢 Boys Separate Building • Moosarambagh, Hyderabad";
+        document.getElementById("heroHeading").textContent = "Comfortable & Affordable Boys Hostel in Moosarambagh";
+        document.getElementById("heroDesc").textContent =
+          "Dedicated separate building for Boys with homely 3-time meals, high-speed Wi-Fi, morning hot water, washing machine access, and zero refundable security deposit.";
+        document.getElementById("heroCardTitle").textContent = "⚡ Boys Building Quick Highlights";
+        document.getElementById("roomsTag").textContent = "Boys Separate Building Tariff";
+        document.getElementById("wingStatusTitle").textContent = "Currently Viewing: Boys Separate Building (Moosarambagh)";
+        document.getElementById("wingStatusSub").textContent = "Need Girls Hostel? Click '👩 Girls Building' at the top to switch.";
+        document.getElementById("quickToggleBtn").textContent = "Switch to Girls Building →";
+        document.getElementById("galleryTag").textContent = "Boys Hostel Photo Gallery";
+        document.getElementById("galleryHeading").textContent = "Sneha Snigdha Deluxe Boys Hostel Photos";
+        document.getElementById("justdialAllPhotosBtn").href = HOSTEL_CONFIG.boysPhotosUrl;
+        document.getElementById("justdialAllPhotosBtn").textContent = "📸 View All 6 Boys Hostel Photos on Justdial ↗";
+        document.getElementById("wingSelect").value = "Boys Separate Building";
+      }
+
+      renderGallery(wing);
+    }
+
+    function toggleWing() {
+      switchWing(currentWing === "boys" ? "girls" : "boys");
+    }
+
+    function selectRoomForBooking(roomLabel) {
+      document.getElementById("wingSelect").value =
+        currentWing === "boys" ? "Boys Separate Building" : "Girls Separate Building";
+      document.getElementById("roomSelect").value = roomLabel;
+      document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+    }
+
+    const phoneInput = document.getElementById("phoneInput");
+    phoneInput.addEventListener("input", function () {
+      this.value = this.value.replace(/\D/g, "").slice(0, 10);
+    });
+
+    document.getElementById("bookingForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const fullName = document.getElementById("fullName").value.trim();
+      const phone = phoneInput.value.trim();
+      const wing = document.getElementById("wingSelect").value;
+      const roomSelect = document.getElementById("roomSelect");
+      const room = roomSelect.value;
+      const joinDate = document.getElementById("joinDate").value;
+      const category = document.getElementById("residentCategory").value;
+
+      let isValid = true;
+
+      if (fullName.length < 3) {
+        document.getElementById("errName").style.display = "block";
+        isValid = false;
+      } else {
+        document.getElementById("errName").style.display = "none";
+      }
+
+      if (!/^\d{10}$/.test(phone)) {
+        document.getElementById("errPhone").style.display = "block";
+        isValid = false;
+      } else {
+        document.getElementById("errPhone").style.display = "none";
+      }
+
+      if (!wing) {
+        document.getElementById("errWing").style.display = "block";
+        isValid = false;
+      } else {
+        document.getElementById("errWing").style.display = "none";
+      }
+
+      if (!room) {
+        document.getElementById("errRoom").style.display = "block";
+        isValid = false;
+      } else {
+        document.getElementById("errRoom").style.display = "none";
+      }
+
+      if (!joinDate) {
+        document.getElementById("errDate").style.display = "block";
+        isValid = false;
+      } else {
+        document.getElementById("errDate").style.display = "none";
+      }
+
+      if (!category) {
+        document.getElementById("errCategory").style.display = "block";
+        isValid = false;
+      } else {
+        document.getElementById("errCategory").style.display = "none";
+      }
+
+      if (!isValid) return;
+
+      const selectedOption = roomSelect.options[roomSelect.selectedIndex];
+      const rentAmount = selectedOption.getAttribute("data-rent") || "5000";
+
+      confirmedBookingData = { fullName, phone, wing, room, rentAmount, joinDate, category };
+
+      fetch("/submit_inquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(confirmedBookingData)
+      }).catch(() => {});
+
+      document.getElementById("residentSummaryText").textContent =
+        `Resident: ${fullName} (${phone}) • ${wing} • ${room} • Joining: ${joinDate}`;
+      document.getElementById("dueRentAmount").textContent = `₹${Number(rentAmount).toLocaleString("en-IN")}`;
+
+      const upiUri = `upi://pay?pa=${HOSTEL_CONFIG.upiId}&pn=Sneha%20Snigdha%20Hostels&am=${rentAmount}&cu=INR&tn=MonthEndRent_${encodeURIComponent(fullName)}`;
+      document.getElementById("upiDeepLink").href = upiUri;
+      document.getElementById("upiQrImage").src =
+        `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUri)}`;
+
+      const portal = document.getElementById("rentPaymentPortal");
+      portal.style.display = "block";
+
+      const msg =
+        `Hello Sneha Snigdha Hostels (Moosarambagh),%0A` +
+        `I want to book a bed:%0A` +
+        `• Name: ${encodeURIComponent(fullName)}%0A` +
+        `• Phone: ${encodeURIComponent(phone)}%0A` +
+        `• Building: ${encodeURIComponent(wing)}%0A` +
+        `• Room: ${encodeURIComponent(room)}%0A` +
+        `• Joining Date: ${encodeURIComponent(joinDate)}%0A` +
+        `• Category: ${encodeURIComponent(category)}%0A` +
+        `(Acknowledged: ₹500 Non-Refundable Registration Fee, ₹0 Security Deposit, 10:00 PM Gate Rule)`;
+
+      window.open(`https://wa.me/${HOSTEL_CONFIG.whatsappNumber}?text=${msg}`, "_blank");
+      portal.scrollIntoView({ behavior: "smooth" });
+    });
+
+    function copyHostelNumber() {
+      navigator.clipboard.writeText(HOSTEL_CONFIG.phoneRaw);
+      alert("Hostel PhonePe / GPay Number copied: " + HOSTEL_CONFIG.phoneRaw);
+    }
+
+    function sendPaymentReceiptWhatsApp() {
+      if (!confirmedBookingData) return;
+      const { fullName, phone, wing, room, rentAmount } = confirmedBookingData;
+      const msg =
+        `Hello Sneha Snigdha Hostels,%0A` +
+        `Month-End Rent Payment Confirmation:%0A` +
+        `• Resident Name: ${encodeURIComponent(fullName)}%0A` +
+        `• Phone: ${encodeURIComponent(phone)}%0A` +
+        `• Building: ${encodeURIComponent(wing)}%0A` +
+        `• Room: ${encodeURIComponent(room)}%0A` +
+        `• Rent Paid: ₹${encodeURIComponent(rentAmount)}`;
+      window.open(`https://wa.me/${HOSTEL_CONFIG.whatsappNumber}?text=${msg}`, "_blank");
+    }
+
+    switchWing("boys");
+  </script>
+</body>
+</html>
